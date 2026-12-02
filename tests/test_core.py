@@ -110,3 +110,12 @@ def test_area_and_image_input():
 
 def test_area_empty_alt_is_error():
     assert codes('<map><area href="/a" alt=""></map>') == ["empty-link-alt"]
+
+
+@pytest.mark.parametrize("alt", ["ছবি", "লোগো", "ব্যানার"])
+def test_bangla_generic(alt):
+    assert codes(f'<img src="x.png" alt="{alt}">') == ["generic-alt"]
+
+
+def test_bangla_descriptive_ok():
+    assert codes('<img src="x.png" alt="ঢাকার অফিসে আমাদের টিম">') == []
