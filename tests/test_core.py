@@ -99,3 +99,14 @@ def test_counts_and_dict():
 def test_str_finding():
     f = audit_html('<img src="a.jpg">').findings[0]
     assert "(none)" in str(f) and "missing-alt" in str(f)
+
+
+def test_area_and_image_input():
+    html = '<map><area href="/a" shape="rect"></map><input type="image" src="go.png">'
+    assert codes(html) == ["missing-alt", "missing-alt"]
+    ok = '<map><area href="/a" alt="Office"></map><input type="image" src="g.png" alt="Go">'
+    assert codes(ok) == []
+
+
+def test_area_empty_alt_is_error():
+    assert codes('<map><area href="/a" alt=""></map>') == ["empty-link-alt"]

@@ -87,6 +87,15 @@ class _Parser(HTMLParser):
         if tag == "a":
             self._links.append(([], []))
             return
+        is_area = tag == "area" and a.get("href") is not None
+        is_input = tag == "input" and (a.get("type") or "").lower() == "image"
+        if is_area or is_input:
+            alt = a.get("alt")
+            if alt is None:
+                alt = a.get("aria-label")
+            src = a.get("href") or a.get("src") or "(no src)"
+            self.images.append(_Img(src, alt, self.getpos()[0], False, True))
+            return
         if tag == "img":
             role = (a.get("role") or "").lower()
             decorative = role in ("presentation", "none") or a.get("aria-hidden") == "true"
