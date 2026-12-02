@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Bangla generic words (ছবি, লোগো, আইকন, ব্যানার, চিত্র) are flagged as generic alt text
 - Checks `<area href>` and `<input type=image>` alt text
 
 ## [0.1.0] - 2026-12-02

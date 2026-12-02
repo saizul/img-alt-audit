@@ -24,6 +24,12 @@ GENERIC = {
     "placeholder",
     "spacer",
     "screenshot",
+    # Bangla
+    "ছবি",
+    "চিত্র",
+    "লোগো",
+    "আইকন",
+    "ব্যানার",
 }
 REDUNDANT_PREFIX = re.compile(r"^(an? )?(image|picture|photo|graphic|screenshot) of\b", re.I)
 FILENAME = re.compile(r"^[\w\-]+\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?)$", re.I)
